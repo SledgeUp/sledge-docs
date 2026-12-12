@@ -1,0 +1,23 @@
+---
+title: "Operations v1"
+description: "Transaction operations, payout ledgers, host queue and keeper health."
+---
+
+<Note>
+This page describes the Operations v1 release contract. Availability depends on the backend deployment and its `ops_0001_chain_transactions` migration. [Implementation branch and rollout](https://github.com/SledgeUp/sledge-backend/pull/10)
+</Note>
+
+| Transaction state | Client behavior |
+| --- | --- |
+| Prepared | Continue the same wallet request if resumable. Keep the operation identifier. |
+| Submitted | Wait, then check again at the supplied time. |
+| Confirmed | The chain effect has been checked; wait while the receipt is recorded. |
+| Recorded | Show the confirmed receipt and associated resource. |
+| Failed or expired | Follow `prepare_again` only when the current operation is terminal. |
+| Mismatch | Follow `contact_support`; the observed effect needs review. |
+
+`GET /transactions?open=1` restores open operations for the signed-in user. Use `GET /transactions/:operationId` for status and `POST /transactions/:operationId/sync` for immediate reconciliation. `PREVIOUS_PENDING` can carry the existing operation in `error.details.pending`. Operation polling stays scoped to the user.
+
+The ledger records exact entitlements by position and recipient slot. A pool wallet can have separate Yes and No positions. A parlay ticket can have several member slots. A payout or refund is verified with program and token transaction evidence; an indexed record never authorizes a second claim. Use the payout routes for authorized market participants or Account. History recovery is bounded and rollout-specific.
+
+The host queue shows authorized group markets that need attention and the real next deadline where one exists. The operator view adds keeper freshness, failures, settlement attempts, audits and network controls. Entry pauses target new funding; existing receipts, outcomes and eligible settlement remain accessible. Operational retries must recheck execution before attempting follow-up work. [Operations API v1](https://github.com/SledgeUp/sledge-backend/blob/18b530f00a70a6df00f6deb3636ae8c4f3be312b/docs/OPERATIONS_API.md)

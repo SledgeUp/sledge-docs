@@ -1,0 +1,26 @@
+---
+title: "Transaction lifecycle"
+description: "Prepare, sign, confirm, recover and record a devnet action."
+---
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant A as API and relayer
+  participant W as User wallet
+  participant C as Solana
+  B->>A: Prepare action with wallet and reviewed inputs
+  A-->>B: Fee-sponsored transaction
+  B->>W: Request user signature
+  W-->>B: Signed transaction or submission signature
+  B->>C: Submit when wallet returns signed bytes
+  B->>A: Report receipt or sync the operation
+  A->>C: Verify confirmation and expected effect
+  A-->>B: Recorded receipt or recoverable status
+```
+
+A Solana transaction may have separate fee-payer and user signers. The relayer covers the network fee on supported actions and can include an eligible test-token top-up. The wallet approves the user action, and the program verifies the required authority. Token movements and program state drive authoritative outcomes. A UI acknowledgement alone doesn't prove payment.
+
+The deployed receipt path has routes for market creation, stake, propose, objection and parlay actions. The browser keeps a submitted signature for receipt recovery and the server confirms the transaction before recording it.
+
+With **Operations v1** enabled, preparation also returns `operationId`, `signature`, `expiresAt` and `action`. After the wallet returns, call sync; after reload, restore the user's open operations. Respect `checkAfter` and render `nextAction`. The same pending operation can resume while valid. Terminal failed/expired cases may prepare again; effect mismatch belongs in operator review. A successfully paid action must never be repeated simply because the UI timed out. See [Operations](/technical/operations).

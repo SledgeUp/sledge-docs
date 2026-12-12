@@ -1,0 +1,16 @@
+---
+title: "On-chain proof"
+description: "Trace real devnet actions and understand exactly what each proves."
+---
+
+These public Solana devnet examples come from Sledge's submitted application and rehearsals. They show test-token behavior on the referenced transactions.
+
+| Example | What it proves |
+| --- | --- |
+| [Custom pool payout](https://explorer.solana.com/tx/58UVBy8oWbcwPBcjYmMvyn1sANccGQ8QdNzqXmAkTRACXSiA4XmeUYBa8HHKTtLNas2Wu92gVK2GBLJxkQGWiAgN?cluster=devnet) | Two 5-test-USDC sides yielded 10 to the winning wallet. |
+| [Host payout](https://explorer.solana.com/tx/5dksbeNRceVwMHEeCpM5a7PTdno2bCiqH4JgRyLFwpKnjuz92mXxMv62TgoCaPcHdoYGjyxG9KpBTBztMJcptbrW?cluster=devnet) and [friend payout](https://explorer.solana.com/tx/3ndaAfkivuUg1jKWmDie7HTpDTt76bhbJrbCDu7vuNCwsWkJcrW1UEWDAHFpNX6q7WRfKrsxEbPv43DoD8v2qEWw?cluster=devnet) | The only funded ticket won, two equal owners each received 5. |
+| [Unequal ticket purchase](https://explorer.solana.com/tx/3L5chkXgRtziaYWEVNZrfqhZHa5CKeri9SHRKZoP9hXHBrbgwFZnj8JfZvV4c8oeQUJb3XGBoMF79maVge8V76aE?cluster=devnet) and [co-owner share](https://explorer.solana.com/tx/5wEYdUoKL1LTK7xX9mRA4PskbBmLXpmuBLPLT7kxMqcymoLj1e44LwFfew9rhhSxGFp2qTDfqrKupafoeGYqAccZ?cluster=devnet) | Separate 6 and 4 contributions into one co-owned entry. |
+| [Official football proposal](https://explorer.solana.com/tx/9XB3UFH2wuNoZYdVfVh2tYdt9pku14279Y4SKC1WY7g3Y1xe3F3P5VGyPcf6nCH8Z1jz7oPygHah5wjJpCp1vst?cluster=devnet) | A football result proposal with an evidence hash in its memo. |
+| [Staging payout](https://explorer.solana.com/tx/39NKF2aa2nVQxF4Ekp8MvxVNBPNctiv441AgDxwmiU391uDNSqswRCGbGciLhWc88grN9bawRNATQMYr9xh5HoY9?cluster=devnet) and [staging refund](https://explorer.solana.com/tx/4AFEutU4RSE8ytky9eezyYvCjDP9rQRhHGynrv8gHq26voc4qnbyEqXYMsMJxCGtPU1ZeKppK2UZmvfCJnfGZ5Tg?cluster=devnet) | The staging rehearsal reported an 8 test USDC payout and a 2 test USDC refund to distinct eligible wallets. |
+
+To check your own receipt, select Devnet in the explorer, inspect the program address and instruction, then compare the test mint, recipient and raw token balance change. Fee payer and recipient can differ. Match the signature to your recorded receipt and the question or ticket you actually entered. [Technical walkthrough](https://gist.github.com/ManiBAJPAI22/37969499448b5dad114098309824e5bb)

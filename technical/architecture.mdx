@@ -1,0 +1,37 @@
+---
+title: "Architecture"
+description: "The frontend, API, database and execution boundaries behind Sledge."
+---
+
+Sledge is a social product with native participant-funded pools and co-owned tickets. The social layer organizes groups, permissions, discussion and collaboration. Execution and entitlements are bound to one deployment and collateral mint per market. The hosted consumer deployment uses **Solana devnet**.
+
+```mermaid
+flowchart LR
+  U[Next.js app] --> A[Hono API]
+  U --> W[Solana wallet]
+  U --> S[Supabase Auth]
+  A --> D[(Supabase Postgres)]
+  A --> R[Solana RPC]
+  W --> R
+  R --> P[Anchor program and token vaults]
+  K[Scheduled keeper] --> A
+  A --> F[Official data providers]
+  U -. optional .-> L[LiveKit]
+```
+
+| System | Responsibility |
+| --- | --- |
+| Next.js frontend | Landing page, client app, auth callback, wallet selection and signing, receipts and share cards; typed HTTP calls. |
+| Hono server | Exact-origin browser API, authenticated principal, public discovery, Solana Actions and keeper entry point. Hosted on Vercel. |
+| Supabase | Auth and PostgreSQL tables for group ACLs, invites, chat, market metadata, parlay leg text, activity, preferences and indexed receipts. |
+| Relayer and Solana RPC | Prepare fee-sponsored transactions, read accounts and confirm effects. Helius is the hosted RPC provider. |
+| Solana program | Owns market vaults, enforces cutoffs and funding, records outcomes, scores tickets, and determines settlement. |
+| Keeper | Reads time and state, checks official sources, proposes where configured, and sends eligible finalization and payout instructions. |
+
+## Where to read the code
+
+- [Frontend](https://github.com/SledgeUp/sledge-frontend) for Next.js routes, the app shell and wallet flow.
+- [Backend](https://github.com/SledgeUp/sledge-backend) for API composition, shared contracts, rules, migrations and server.
+- [Solana program](https://github.com/SledgeUp/sledge-svm) for Anchor instructions, account layouts, math and program tests.
+- [EVM prototypes](https://github.com/SledgeUp/sledge-evm) for isolated Base Sepolia work.
+- [Release and code references](/technical/deployments) for verified public addresses and available features.

@@ -1,0 +1,231 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sledge public read API",
+    "version": "1.0.0",
+    "description": "Selected unauthenticated reads from the hosted Solana devnet pilot."
+  },
+  "servers": [
+    {
+      "url": "https://sledge-api.vercel.app/api/v1"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "API readiness",
+        "description": "Check whether the application database is ready.",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "data"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "ready": {
+                          "type": "boolean"
+                        },
+                        "version": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service or dependency unavailable"
+          }
+        }
+      }
+    },
+    "/explore": {
+      "get": {
+        "summary": "Explore public predictions",
+        "description": "Read the public pool and parlay feed and any available sports or room data. The app further filters which open items appear.",
+        "operationId": "explore",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "data"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "streams": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        },
+                        "live": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        },
+                        "scores": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        },
+                        "pools": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        },
+                        "parlays": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service or dependency unavailable"
+          }
+        }
+      }
+    },
+    "/stats": {
+      "get": {
+        "summary": "Public activity statistics",
+        "description": "Read cached activity totals for this deployment, scoped to standard pools and parlays.",
+        "operationId": "stats",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "data"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "wallets": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "groups": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "publicGroups": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "pools": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "livePools": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "parlays": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "stakes": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "tickets": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "liveMatches": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "cluster": {
+                          "type": "string"
+                        },
+                        "scope": {
+                          "type": "string"
+                        },
+                        "asOf": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "volume": {
+                          "type": "string",
+                          "description": "Accepted stake and funded-entry volume, in test token base units."
+                        },
+                        "paidOut": {
+                          "type": "string",
+                          "description": "Observed paid-out amount in test token base units."
+                        },
+                        "relayer": {
+                          "type": "object",
+                          "description": "Published fee-payer status."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service or dependency unavailable"
+          }
+        }
+      }
+    }
+  }
+}

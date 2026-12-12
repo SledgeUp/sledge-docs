@@ -1,0 +1,19 @@
+---
+title: "Run Sledge locally"
+description: "Repositories, environment setup and the safe local development path."
+---
+
+1. Clone [sledge-frontend](https://github.com/SledgeUp/sledge-frontend), [sledge-backend](https://github.com/SledgeUp/sledge-backend) and [sledge-svm](https://github.com/SledgeUp/sledge-svm) as needed. Use the package manager and Node versions declared by each checkout.
+2. In backend, run `pnpm install --frozen-lockfile`. Start local Supabase following the backend README. Run `pnpm migrate` with a **local migration owner** URL. Copy `packages/server/.env.example` to the server's ignored env file and supply runtime database access, Supabase values and the exact frontend origin. Run `pnpm dev` (default port 4000).
+3. In frontend, run `pnpm install --frozen-lockfile`, copy `.env.example` to `.env.local` and point the app to your API, Supabase and devnet or local Solana configuration. Run `pnpm dev` (default port 3200). Configure auth redirect URLs for the host you actually use; the frontend README uses `localhost` for Solana sign-in.
+4. For program work use Anchor and Cargo as specified by the program repo. Point deployment, relayer and keeper tools to an isolated target. The local-only burner wallet in browser fixtures is for local development.
+5. Run backend `pnpm check` and frontend `pnpm typecheck` and `pnpm build`. Run the relevant local browser scripts and program tests before preparing a release.
+
+| Configuration family | Notes |
+| --- | --- |
+| Auth and origins | Supabase project URL and publishable key; exact app/API origins and provider callbacks. Use public client variables only when designed for the browser. |
+| Database | Owner DSN for migrations; runtime role/schema grants for the API. |
+| Chain | Cluster, RPC, program ID, mint and fee-sponsor configuration. Keep signing material in ignored local env or secret manager. |
+| Workers/providers | Job authentication, keeper cadence and optional official feeds, LiveKit and webhooks. Keep prod and local settings distinct. |
+
+The frontend pins `@vertigo/consumer-contracts` to a backend commit. Review the pin with shared shape changes. [Backend setup](https://github.com/SledgeUp/sledge-backend#code-map) · [Frontend setup](https://github.com/SledgeUp/sledge-frontend#code-map) · [Program tests](https://github.com/SledgeUp/sledge-svm#tests)

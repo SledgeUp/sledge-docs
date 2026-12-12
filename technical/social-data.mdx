@@ -1,0 +1,20 @@
+---
+title: "Social data and collaboration"
+description: "The off-chain domain, on-chain commitments and feature invariants."
+---
+
+| Domain | Data and invariants |
+| --- | --- |
+| Group, room and team | Opaque DB IDs and explicit membership. Private reads use capability checks. Moderation actions are logged. |
+| Chat | Cursor-based reads, scoped authors/roles, and confirmed market cards. Bot announcements are linked to market records. |
+| Matchday | A scheduled group room, optional score pointer, associated confirmed pools/parlays and optimistic version. Rules and balances still live with the market. |
+| Shared call | Explicit disclosure of outcome side from an eligible one-sided confirmed receipt. No stake amount is exposed to the leaderboard. |
+| Season and competition | Rank only opted-in finalized Yes/No calls by accuracy then scored count. UTC year supplies the calendar-season boundary; a named competition selects its own rounds. |
+| Rematch | Persistent blueprint references the source Matchday. Newly confirmed markets are linked after review, with retry-safe association. Original funds and positions are untouched. |
+| Parlay workshop | Same-group proposals with source pool IDs. Publication binds selected leg questions/rules and order to an actually confirmed parlay. Only eligible owners/hosts publish. |
+| Shared Slip | Draft + contributor attribution, review revision and approved wallets/shares. Editing invalidates approvals before funding. The chain entry owns the finalized picks, funding mask and entitlement. |
+| Participation | RSVP is group-visible. Per-user match start and pool deadline reminders are private. Calendar exports use a stable UID and updated sequence. |
+| Activity | User-scoped projection from invitations, actionable slip states, eligible recent results, reminders and settlement records where live. Read markers and completion are separate. |
+| Pilot analytics | Operator-only aggregates for consented enrolled accounts: invite → first confirmed prediction, shared tickets fully funded, groups returning for a second started Matchday. Test and seeded accounts belong outside pilot cohorts. |
+
+Reminder calculation happens on Activity reads using the latest schedule and the pool's own close decision. It respects the relevant preferences and doesn't need a separate notification job. [Matchday API](https://github.com/SledgeUp/sledge-backend/blob/main/docs/MATCHDAYS_API.md) · [Activity API](https://github.com/SledgeUp/sledge-backend/blob/main/docs/ACTIVITY_API.md) · [Competitions](https://github.com/SledgeUp/sledge-backend/blob/main/docs/MATCHDAY_COMPETITIONS.md)

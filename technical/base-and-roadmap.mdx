@@ -1,0 +1,10 @@
+---
+title: "Base and external integration boundaries"
+description: "How future settlement adapters fit without moving existing positions."
+---
+
+Sledge's Base Sepolia work is an isolated prototype for two-wallet binary pools and unequal-share co-owned parlays. It exercises payout and refund with EVM transactions. The Solana app uses a different network, collateral, signer flow and program. See [sledge-evm](https://github.com/SledgeUp/sledge-evm) for source and prototype branches.
+
+The settlement adapter direction keeps every issued market and position bound to its network, program or contract deployment, market and ticket identifiers, collateral and rules version. A different adapter can serve a newly created market. Its rollout does not migrate existing vaults or change the network on a signed transaction. Key differences include signature availability, confirmation/finality and allowance behavior.
+
+External discovery can expose source-labelled markets independently of a native group pool. Single-venue execution needs an approved provider, a quote contract, idempotency and reconciliation for uncertain responses and partial fills. Cross-venue ownership and custody require separate design and review. The current Shared Slip produces one native contest entry on one network.

@@ -1,0 +1,19 @@
+---
+title: "Authentication, permissions and privacy"
+description: "How identity, wallet ownership and resource access are checked."
+---
+
+- Supabase Auth issues the session. The Hono API verifies the bearer token and maps its subject to a Sledge principal. The frontend maintains the provider session and supports Google and Solana sign-in. Linking a second identity is an authenticated account action.
+- Linking a funding wallet uses challenge and proof routes to bind possession of an address to a user, namespace and network. The API checks the wallet link again when preparing gated actions. A session, group role, and transaction signer answer different authorization questions.
+- Writes check origin, schema and actor. Group access and capability checks gate private reads, invitation acceptance, role/action boundaries and host-only publication. Expiring invite tokens are hashed at rest. Route hints are constrained to the authorized group and protected drafts still require collaborator access.
+- PostgreSQL records product data and private identity associations. The program receives the wallet, rules commitments and stake side/amount. A private group's membership and chat remain gated in the app, while its public blockchain transactions are inspectable on the selected network.
+
+| Access | Typical permissions |
+| --- | --- |
+| Guest | Public Explore, group previews, compatible public shares and aggregate stats. |
+| Member | Group content, chat, eligible entries, explicit shared picks, parlay proposals and own receipts. |
+| Host or owner | Group invites, publishing, templates, Matchday configuration and group moderation within granted role. |
+| Resolver | Propose a market's result according to its configured rule and timing. |
+| Arbiter or operator | Handle disputes and scoped tools; the authorized transaction role and backend allowlist are independently enforced. |
+
+Account controls include provider and wallet review, observed session revocation, privacy export, report/closure workflows, preference toggles, rolling daily limits and cooling-off. Revoke sessions through Account. Revoking a wallet link never changes its original on-chain entitlement. See [Account rollout](https://github.com/SledgeUp/sledge-backend/blob/main/docs/ACCOUNT_ROLLOUT.md) and [authentication route families](/technical/api).

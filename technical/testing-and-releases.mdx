@@ -1,0 +1,16 @@
+---
+title: "Testing and releases"
+description: "Validation layers, migrations, and the combined two-wallet release gate."
+---
+
+| Layer | What it verifies |
+| --- | --- |
+| Pure rules | Exact pool arithmetic, refund paths, tie handling, weighted splits and integer conservation. |
+| Program testing | Anchor build and LiteSVM/Cargo tests for stakes, contest locks, time and role gates, settlement and double-claim refusal. |
+| Backend integration | Request/response shapes, access control, migrations, receipt verification and reconciling repeated calls. |
+| Local desktop/mobile browser | Group access, Matchdays, RSVP, Activity, account settings, recovery, proposals, payout views, and co-owned ticket flows using isolated fixtures. |
+| Signed hosted QA | Independent wallets and browser profiles, actual network signatures for entry and settlement, wrong-wallet guards, visible receipts, refund and dispute evidence. |
+
+Use additive migrations with registered IDs and SHA-256 checksums. Keep old migrations immutable. Use the migration-owner connection to apply the matched manifest, then deploy backend before dependent frontend changes. Verify build/commit status separately from feature QA. Maintain auth redirects, chain configuration and worker scope for the target environment. Roll back the service version with the previously compatible schema when necessary and coordinate any data recovery with the operator.
+
+The [combined two-wallet runbook](https://github.com/SledgeUp/sledge-backend/blob/main/docs/COMBINED_TWO_WALLET_QA.md) records prerequisites, evidence and the release gate. Separate live signatures from local or staged artifacts. Never put wallet secrets, raw authentication material or private group participation into public evidence.

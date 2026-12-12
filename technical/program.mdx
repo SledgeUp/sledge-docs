@@ -1,0 +1,25 @@
+---
+title: "Solana program"
+description: "Program accounts, instruction families and immutable ticket terms."
+---
+
+Sledge's Anchor program owns the vault for each pool or contest. PDA seeds are part of the public interface. Read the IDL and matching source before writing an integration. Account IDs in the API are distinct from these program addresses.
+
+| Account | Derivation or purpose |
+| --- | --- |
+| Config | `[config]`; protocol control and collateral config. |
+| Pool | `[pool, creator, nonce]`; rules, lifecycle and aggregate stakes. |
+| Position | `[position, pool, owner, side]`; the wallet's stake on one side. |
+| Contest | `[contest, creator, nonce]`; ticket price, leg hash, time, scoring and prize state. |
+| Entry | `[entry, contest, leader]`; picks, weighted ownership, funding mask and claim state. |
+| Vault | `[vault, pool_or_contest]`; SPL token holding account controlled by the relevant PDA. |
+
+| Family | Instructions |
+| --- | --- |
+| Config | `initialize_config`, `update_config` |
+| Pools | `create_pool`, `stake`, `propose_outcome`, `object`, `arbitrate`, `finalize`, `claim`, `collect_fees`, `sweep` |
+| Contests | `create_contest`, `sponsor_contest`, `create_entry`, `fund_entry`, `propose_results`, `object_results`, `arbitrate_contest`, `finalize_contest`, `score_entry`, `claim_member`, `collect_contest_fees`, `sweep_contest` |
+
+The program allows up to 32 legs with bit masks, while the hosted app caps creation at 10. An entry has a fixed set of picks, owners and shares; it locks only when every share is paid before close. The program supports up to five owners. Scoring and claims can be cranked by any fee payer once eligible, and route to the original token recipient.
+
+The leg commitment is SHA-256 over a domain prefix `sledge-legs-v1` plus a NUL byte, then each leg's two-byte little-endian UTF-8 byte length and its trimmed question, newline and trimmed criteria. Order is significant. Postgres retains leg text. The browser recomputes the digest before enabling picks against those rules. [Anchor code](https://github.com/SledgeUp/sledge-svm/tree/main/programs/sledge/src) · [Shared hash code](https://github.com/SledgeUp/sledge-backend/blob/main/packages/consumer-contracts/src/markets.ts)

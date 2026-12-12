@@ -1,0 +1,34 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Sledge Docs",
+  "description": "User guides and technical reference for Sledge, the social prediction app.",
+  "colors": { "primary": "#176B55", "light": "#60CBA6", "dark": "#176B55" },
+  "favicon": "/assets/logo.svg",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "User Guide",
+        "groups": [
+          { "group": "Start here", "pages": ["index", "guide/first-prediction", "guide/accounts", "guide/wallets"] },
+          { "group": "Play with friends", "pages": ["guide/groups", "guide/pools", "guide/parlays", "guide/shared-slips", "guide/matchdays", "guide/rematches-and-seasons"] },
+          { "group": "Follow up", "pages": ["guide/results", "guide/receipts", "guide/activity-and-sharing", "guide/live-and-optional", "guide/availability", "guide/glossary"] }
+        ]
+      },
+      {
+        "tab": "Technical Docs",
+        "groups": [
+          { "group": "System and protocol", "pages": ["technical/architecture", "technical/deployments", "technical/auth-and-privacy", "technical/transaction-lifecycle", "technical/program", "technical/economics", "technical/resolution"] },
+          { "group": "Product services", "pages": ["technical/social-data", "technical/providers", "technical/operations"] },
+          { "group": "API", "pages": ["technical/api", "technical/route-index", "technical/explore-api"] },
+          { "group": "Build and verify", "pages": ["technical/local-development", "technical/testing-and-releases", "technical/evidence", "technical/base-and-roadmap"] }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [{ "label": "GitHub", "href": "https://github.com/SledgeUp" }],
+    "primary": { "type": "button", "label": "Open Sledge", "href": "https://sledgeup.vercel.app/app" }
+  },
+  "footer": { "socials": { "github": "https://github.com/SledgeUp" } }
+}

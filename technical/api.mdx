@@ -1,0 +1,29 @@
+---
+title: "HTTP API guide"
+description: "Public and authenticated API conventions, with route references."
+---
+
+The Hono API is mounted under `/api/v1`. Public reads are safe to try from a terminal. App routes are versioned as part of the product deployment. Availability can depend on the network, permissions and migration state.
+
+```sh
+curl -fsS https://sledge-api.vercel.app/api/v1/health
+curl -fsS https://sledge-api.vercel.app/api/v1/explore
+```
+
+- Authenticated calls use a Supabase access token in `Authorization: Bearer <token>`. Keep tokens out of process logs, screenshots and copied examples. Browser writes check allowed origin.
+- Successful product calls generally return `{ "ok": true, "data": ... }`; health and external Action responses have their own shapes. Validation and domain failures use `{ "ok": false, "error": { "code": "...", "message": "..." } }`. When the deployed API supplies `reason` and `details`, branch on the documented reason and retain server copy.
+- UUIDs identify app resources. Wallet addresses, program PDAs and transaction signatures are network-specific. Balances and amounts use serialized base-unit integers where defined by the shared schema. Dates are ISO timestamps or program clock values as declared per route.
+
+### API families
+
+| Family | Representative calls |
+| --- | --- |
+| Discovery | `GET /explore`, `GET /stats`, `GET /community/groups`, `GET /community/groups/:id` |
+| Account and wallet | `GET /me`, `GET /account/details`, `GET /account/portfolio`, `GET /account/transactions`, `POST /wallets/challenge`, `POST /wallets/verify`, `GET /account/prediction-stats` |
+| Pools and parlays | `GET /groups/:groupId/pools`, `POST /pools/:id/stake`, `GET /parlays/:id`, `POST /parlays/:id/tickets`, receipt routes |
+| Shared Slips | `GET /drafts/:id/shared-parlay`, `POST /drafts/:id/shared-parlay`, `POST /drafts/:id/shared-parlay/ticket` |
+| Matchdays, workshops and competitions | Group-scoped creation, reads, versioned edits and selection routes. See the route index and Matchday schema. |
+| Activity and care | `GET /activity`, invite response and read markers; `/care/*` for settings, support cases and eligible operator reports. |
+| Operations | Transaction status/sync, payout reads, host queue and ops tooling after rollout. |
+
+The [route index](/technical/route-index) links each documented surface to its source. [Read-only OpenAPI](/technical/explore-api) covers a small set of published unauthenticated reads. For body and response schemas see [consumer-contracts](https://github.com/SledgeUp/sledge-backend/tree/main/packages/consumer-contracts/src).

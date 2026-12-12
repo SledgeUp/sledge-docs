@@ -1,0 +1,25 @@
+---
+title: "Resolution and the keeper"
+description: "Where outcomes come from and what finalization guarantees."
+---
+
+```mermaid
+stateDiagram-v2
+  [*] --> Open
+  Open --> Proposed: Post-cutoff proposal
+  Proposed --> Final: Objection window expires
+  Proposed --> Disputed: Eligible objection
+  Disputed --> Final: Arbiter or eligible timeout policy
+  Open --> Final: Resolver deadline passes and pool voids
+  Final --> Paid: Claims or refunds processed
+```
+
+**Custom markets.** A designated wallet proposes according to the published criteria after close. The program enforces authority and timing. Eligible objections are recorded before the window ends. The arbiter decides disputed results. The program supports void and refund when an eligible market goes unresolved.
+
+**Official football.** Supported rules include match results and league table positions through football-data.org. Sledge stores the rule and evidence reference; the proposal transaction can carry a SHA-256 evidence hash. This is a commitment to the evidence Sledge used. It does not certify that a provider can never revise a score. Eligible disputed automatic results may follow the configured timeout policy. Manual/custom disputes use the operator workflow.
+
+**Parlays.** The resolver records leg outcomes before posting Yes/Void masks on-chain. The program scores tickets against the non-void legs. Copying a pool as a proposal source does not automatically settle the resulting parlay. The source pool and the contest are independently resolved.
+
+**Keeper.** Scheduled jobs observe eligible states, propose where configured, finalize, score entries, claim for recipients, and process fees/refunds and sweeps. Anyone can submit permissionless settlement instructions under program constraints. CPI and account checks protect the designated recipient. Final result and actual transfer remain separate observations.
+
+For program event and transaction examples see [On-chain evidence](/technical/evidence). For current rollout gates see [Operations](/technical/operations).

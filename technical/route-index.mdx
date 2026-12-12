@@ -1,0 +1,159 @@
+---
+title: "Application route index"
+description: "Route names and source locations for the consumer API."
+---
+
+All entries below are relative to `/api/v1`, unless stated otherwise. Routes still enforce resource permissions and may require a deployed feature, configured provider or database migration. This is a source map for contributors. Use the [shared contracts](https://github.com/SledgeUp/sledge-backend/tree/main/packages/consumer-contracts/src) and matching API module for exact bodies. For a quick exercise without auth, see [read-only OpenAPI](/technical/explore-api).
+
+## Core account, group and invite actions
+
+| Method | Path | Implementation |
+| --- | --- | --- |
+| GET | `/health` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L252) |
+| GET | `/catalog` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L271) |
+| GET | `/me` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L286) |
+| PATCH | `/me` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L289) |
+| GET | `/account/details` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L298) |
+| PATCH | `/account/details` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L299) |
+| POST | `/account/referral` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L300) |
+| POST | `/account/sessions/revoke-others` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L301) |
+| GET | `/groups` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L302) |
+| POST | `/groups` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L305) |
+| GET | `/groups/:id` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L314) |
+| PATCH | `/groups/:id` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L320) |
+| POST | `/groups/:id/join` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L330) |
+| POST | `/groups/:id/members/:userId/role` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L336) |
+| POST | `/groups/:id/members/:userId/remove` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L348) |
+| GET | `/groups/:id/invites` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L359) |
+| POST | `/groups/:id/invites` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L365) |
+| POST | `/invites/:id/revoke` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L378) |
+| GET | `/invites/:token/preview` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L384) |
+| POST | `/invites/:token/accept` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L390) |
+| POST | `/groups/:id/rooms` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L399) |
+| PATCH | `/rooms/:id` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L412) |
+| POST | `/groups/:id/teams` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L425) |
+| POST | `/teams/:id/members` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L438) |
+| POST | `/teams/:id/members/remove` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L451) |
+| GET | `/wallets` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L464) |
+| POST | `/wallets/challenge` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L467) |
+| POST | `/wallets/verify` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L473) |
+| POST | `/wallets/:id/revoke` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L480) |
+| GET | `/groups/:id/drafts` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L486) |
+| POST | `/drafts` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L492) |
+| GET | `/drafts/:id` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L499) |
+| POST | `/drafts/:id/collaborators` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L505) |
+| POST | `/drafts/:id/collaborators/remove` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L515) |
+| POST | `/drafts/:id/revisions` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L525) |
+| GET | `/care/settings` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L540) |
+| PATCH | `/care/settings` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L541) |
+| GET | `/care/cases` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L542) |
+| POST | `/care/cases` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L543) |
+| POST | `/care/cases/:id/actions` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L544) |
+| GET | `/care/export` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L545) |
+| GET | `/care/groups/:id` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L546) |
+| POST | `/care/group-cases/:id/actions` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/app.ts#L547) |
+
+## Chat and community discovery
+
+| Method | Path | Implementation |
+| --- | --- | --- |
+| GET | `/groups/:groupId/messages` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/chat.ts#L145) |
+| POST | `/groups/:groupId/messages` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/chat.ts#L178) |
+| POST | `/messages/:id/remove` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/chat.ts#L208) |
+| GET | `/chat/heads` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/chat.ts#L228) |
+| GET | `/community/groups` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/community.ts#L131) |
+| GET | `/community/groups/:id` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/community.ts#L168) |
+| GET | `/account/prediction-stats` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/community.ts#L265) |
+| GET | `/groups/:groupId/matchday-templates` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/community.ts#L397) |
+| POST | `/groups/:groupId/matchday-templates` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/community.ts#L411) |
+| POST | `/groups/:groupId/matchday-templates/:id/delete` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/community.ts#L436) |
+| POST | `/groups/:groupId/matchday-templates/:id/schedule` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/community.ts#L452) |
+
+## Pools, parlays, settlement proposals and streams
+
+| Method | Path | Implementation |
+| --- | --- | --- |
+| GET | `/markets/config` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L338) |
+| GET | `/groups/:groupId/pools` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L352) |
+| POST | `/groups/:groupId/pools` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L373) |
+| GET | `/markets/by-address/:address` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L440) |
+| GET | `/pools/:id` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L456) |
+| POST | `/pools/:id/stake` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L466) |
+| POST | `/pools/:id/propose` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L486) |
+| POST | `/pools/:id/object` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L501) |
+| POST | `/pools/:id/receipts` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L517) |
+| GET | `/resolution/fixtures` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L531) |
+| GET | `/ops/disputes` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L558) |
+| POST | `/ops/pools/:id/arbitrate` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L559) |
+| POST | `/ops/parlays/:id/arbitrate` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L563) |
+| GET | `/account/portfolio` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L568) |
+| GET | `/account/transactions` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L569) |
+| GET | `/markets/receipts` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L570) |
+| GET | `/explore` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L601) |
+| GET | `/stats` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/index.ts#L630) |
+| GET | `/groups/:groupId/parlays` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/parlays.ts#L273) |
+| POST | `/groups/:groupId/parlays` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/parlays.ts#L288) |
+| GET | `/markets/parlays/by-address/:address` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/parlays.ts#L332) |
+| GET | `/parlays/:id` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/parlays.ts#L347) |
+| GET | `/drafts/:id/shared-parlay` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/parlays.ts#L357) |
+| POST | `/drafts/:id/shared-parlay` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/parlays.ts#L362) |
+| POST | `/drafts/:id/shared-parlay/ticket` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/parlays.ts#L377) |
+| POST | `/parlays/:id/tickets` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/parlays.ts#L422) |
+| POST | `/parlays/:id/tickets/:entry/fund` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/parlays.ts#L466) |
+| POST | `/parlays/:id/legs/:index/result` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/parlays.ts#L491) |
+| POST | `/parlays/:id/propose` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/parlays.ts#L512) |
+| POST | `/parlays/:id/object` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/parlays.ts#L530) |
+| POST | `/parlays/:id/receipts` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/parlays.ts#L546) |
+| GET | `/markets/parlay-receipts` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/parlays.ts#L601) |
+| POST | `/groups/:groupId/streams` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/streams.ts#L208) |
+| GET | `/groups/:groupId/stream` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/streams.ts#L248) |
+| POST | `/streams/:id/end` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/streams.ts#L260) |
+| GET | `/streams/:id` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/streams.ts#L269) |
+| POST | `/streams/:id/token` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/streams.ts#L277) |
+| POST | `/streams/:id/bets` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/streams.ts#L312) |
+| POST | `/streams/:id/remove` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/markets/streams.ts#L336) |
+
+## Matchday and competition actions
+
+| Method | Path | Implementation |
+| --- | --- | --- |
+| GET | `/groups/:groupId/matchdays` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchdays.ts#L195) |
+| GET | `/groups/:groupId/matchdays/standings` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchdays.ts#L205) |
+| POST | `/groups/:groupId/matchdays` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchdays.ts#L254) |
+| PATCH | `/groups/:groupId/matchdays/:roomId` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchdays.ts#L305) |
+| GET | `/groups/:groupId/matchdays/:roomId/calls` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchdays.ts#L339) |
+| POST | `/groups/:groupId/matchdays/:roomId/calls` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchdays.ts#L370) |
+| GET | `/groups/:groupId/matchdays/:roomId/score` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchdays.ts#L416) |
+| GET | `/groups/:groupId/matchdays/:roomId/participation` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-participation.ts#L128) |
+| PATCH | `/groups/:groupId/matchdays/:roomId/participation` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-participation.ts#L135) |
+| PATCH | `/groups/:groupId/matchdays/:roomId/participation/pools/:poolId` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-participation.ts#L173) |
+| GET | `/groups/:groupId/matchdays/:roomId/recap-ranks` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-competitions.ts#L247) |
+| POST | `/groups/:groupId/matchdays/:roomId/rematch` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-competitions.ts#L296) |
+| GET | `/groups/:groupId/matchdays/:roomId/rematch` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-competitions.ts#L361) |
+| PATCH | `/groups/:groupId/matchdays/:roomId/rematch` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-competitions.ts#L389) |
+| GET | `/groups/:groupId/matchday-competitions` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-competitions.ts#L458) |
+| POST | `/groups/:groupId/matchday-competitions` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-competitions.ts#L465) |
+| PATCH | `/groups/:groupId/matchday-competitions/:id` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-competitions.ts#L481) |
+| GET | `/groups/:groupId/matchday-competitions/:id/standings` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-competitions.ts#L501) |
+| GET | `/groups/:groupId/parlay-workshops` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-competitions.ts#L526) |
+| POST | `/groups/:groupId/parlay-workshops` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-competitions.ts#L548) |
+| PATCH | `/groups/:groupId/parlay-workshops/:id/pools` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-competitions.ts#L574) |
+| PATCH | `/groups/:groupId/parlay-workshops/:id/publish` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/matchday-competitions.ts#L619) |
+
+## Activity
+
+| Method | Path | Implementation |
+| --- | --- | --- |
+| GET | `/activity` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/activity.ts#L509) |
+| POST | `/activity/read` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/activity.ts#L514) |
+| GET | `/groups/:id/activity-invites` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/activity.ts#L533) |
+| POST | `/groups/:id/activity-invites` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/activity.ts#L553) |
+| POST | `/groups/:id/activity-invites/:inviteId/revoke` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/activity.ts#L602) |
+| POST | `/activity/invites/:id/respond` | [Source](https://github.com/SledgeUp/sledge-backend/blob/65467c0/packages/consumer-api/src/activity.ts#L617) |
+
+## Optional routes and rollout
+
+- **Public Actions** uses `GET /api/actions/pool/:address`, `POST /api/actions/pool/:address`, and public share lookup `GET /api/public/pools/:address`. See the [server Action implementation](https://github.com/SledgeUp/sledge-backend/blob/main/packages/server/src/actions.ts).
+- **Operator tools** use role-gated care and disputes APIs. The pilot aggregate route is `GET /care/operator/pilot-funnels`.
+- **Staged Operations** includes `GET /transactions?open=1`, `GET /transactions/:operationId`, `POST /transactions/:operationId/sync`, the pool/parlay/account payout reads, `/groups/:groupId/host-queue`, and `/ops/*` for keeper, queue, retry and per-network controls. See [Operations v1](/technical/operations).
+- **Practice deployments** expose separate sandbox rounds, quotes, preferences and receipts. These are implemented in the [consumer API](https://github.com/SledgeUp/sledge-backend/blob/main/packages/consumer-api/src/app.ts).

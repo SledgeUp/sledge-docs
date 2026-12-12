@@ -1,0 +1,15 @@
+---
+title: "Sports data, streaming and share links"
+description: "How scores, replays, video, public stats and external market work fit in."
+---
+
+| Capability | Implementation and boundaries |
+| --- | --- |
+| Official football | Server-side football-data.org integration reads supported match and table rules and commits evidence for configured markets. |
+| Cricket scores | CricketData.org feeds supported display scores into Explore. The score display alone supplies no automatic payout. |
+| Replay rooms | Historical event data derived from Cricsheet and StatsBomb; rooms are labelled. Replay market production is disabled in the hosted pilot. Keep replay activity distinct from pilot metrics. |
+| Watch-alongs | Optional LiveKit tokens control publish/subscribe. Stream moderation and group access remain app-level. Each quick pool has its own program state and rules. |
+| Blinks and rich previews | Public pool share URLs and Actions discovery map to GET/POST Action endpoints under `/api/actions/pool/:address`. A compatible client signs an eligible transaction. Use normal app navigation where account or environment controls require it. |
+| Stats | Public activity counters, discoverable market lists and pilot funnels answer different questions. Explore applies public/open/eligible filters; pilot funnels require enrollment and consent. |
+
+**External market integrations** are separate from native group pools. The backend has a venue abstraction and gated provider code. A read-only external catalog, single-venue execution and shared ownership have distinct availability and risk boundaries. Sledge does not promise a bundled settlement across native pools and external venues. [Venue design and current adapter](https://github.com/SledgeUp/sledge-backend/blob/main/packages/consumer-api/src/economics/venue.ts)
