@@ -155,5 +155,5 @@ All entries below are relative to `/api/v1`, unless stated otherwise. Routes sti
 
 - **Public Actions** uses `GET /api/actions/pool/:address`, `POST /api/actions/pool/:address`, and public share lookup `GET /api/public/pools/:address`. See the [server Action implementation](https://github.com/SledgeUp/sledge-backend/blob/main/packages/server/src/actions.ts).
 - **Operator tools** use role-gated care and disputes APIs. The pilot aggregate route is `GET /care/operator/pilot-funnels`.
-- **Staged Operations** includes `GET /transactions?open=1`, `GET /transactions/:operationId`, `POST /transactions/:operationId/sync`, the pool/parlay/account payout reads, `/groups/:groupId/host-queue`, and `/ops/*` for keeper, queue, retry and per-network controls. See [Operations v1](/technical/operations).
+- **Operations v1** includes `GET /transactions?open=1`, `GET /transactions/:operationId`, `POST /transactions/:operationId/sync`, the pool/parlay/account payout reads, `/groups/:groupId/host-queue`, and `/ops/*` for keeper, queue, retry and per-network controls. See [Operations v1](/technical/operations).
 - **Practice deployments** expose separate sandbox rounds, quotes, preferences and receipts. These are implemented in the [consumer API](https://github.com/SledgeUp/sledge-backend/blob/main/packages/consumer-api/src/app.ts).

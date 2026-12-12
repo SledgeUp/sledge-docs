@@ -4,7 +4,7 @@ description: "Transaction operations, payout ledgers, host queue and keeper heal
 ---
 
 <Note>
-This page describes the Operations v1 release contract. Availability depends on the backend deployment and its `ops_0001_chain_transactions` migration. [Implementation branch and rollout](https://github.com/SledgeUp/sledge-backend/pull/10)
+Operations v1 is live on the hosted Solana devnet deployment. Other environments need the compatible backend and `ops_0001_chain_transactions` migration. [Merged release](https://github.com/SledgeUp/sledge-backend/pull/10)
 </Note>
 
 | Transaction state | Client behavior |
@@ -18,6 +18,14 @@ This page describes the Operations v1 release contract. Availability depends on 
 
 `GET /transactions?open=1` restores open operations for the signed-in user. Use `GET /transactions/:operationId` for status and `POST /transactions/:operationId/sync` for immediate reconciliation. `PREVIOUS_PENDING` can carry the existing operation in `error.details.pending`. Operation polling stays scoped to the user.
 
-The ledger records exact entitlements by position and recipient slot. A pool wallet can have separate Yes and No positions. A parlay ticket can have several member slots. A payout or refund is verified with program and token transaction evidence; an indexed record never authorizes a second claim. Use the payout routes for authorized market participants or Account. History recovery is bounded and rollout-specific.
+The ledger records exact entitlements by position and recipient slot. A pool wallet can have separate Yes and No positions. A parlay ticket can have several member slots. A payout or refund is verified with program and token transaction evidence; an indexed record never authorizes a second claim. Use the payout routes for authorized market participants or Account.
 
-The host queue shows authorized group markets that need attention and the real next deadline where one exists. The operator view adds keeper freshness, failures, settlement attempts, audits and network controls. Entry pauses target new funding; existing receipts, outcomes and eligible settlement remain accessible. Operational retries must recheck execution before attempting follow-up work. [Operations API v1](https://github.com/SledgeUp/sledge-backend/blob/18b530f00a70a6df00f6deb3636ae8c4f3be312b/docs/OPERATIONS_API.md)
+## Payout history
+
+`paidAt` is the block time of the claim. The keeper can recover eligible claims from the latest 50 transactions of a position or ticket in this deployment. This includes payouts sent by another party. Claims from before the ledger migration appear in Activity at the original date, already read. New confirmed payouts and refunds have one confirmed notice per recipient entitlement, even if the keeper or an operator retries reconciliation.
+
+The history pass needs a corresponding receipt in this deployment and a readable pool or contest account. A pre-release Blink stake that was already claimed may have no receipt. Claims outside the history window can be missing or remain under review. Losing positions do not appear in user payout history.
+
+## Host and operator tools
+
+The host queue shows authorized group markets that need attention and the real next deadline where one exists. Authorized operators open **Account → Operator tools** to check the last successful keeper run, relayer balance, delays, settlement queue and network controls. An empty queue can accompany a healthy keeper. Webhook alerts require a configured team destination. Entry pauses target new funding; existing receipts, outcomes and eligible settlement remain accessible. Operational retries must recheck execution before attempting follow-up work. [Operations API v1](https://github.com/SledgeUp/sledge-backend/blob/7c1435401e3a5fb46db0f217a3080c5694f66f4f/docs/OPERATIONS_API.md)

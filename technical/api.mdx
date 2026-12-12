@@ -24,6 +24,6 @@ curl -fsS https://sledge-api.vercel.app/api/v1/explore
 | Shared Slips | `GET /drafts/:id/shared-parlay`, `POST /drafts/:id/shared-parlay`, `POST /drafts/:id/shared-parlay/ticket` |
 | Matchdays, workshops and competitions | Group-scoped creation, reads, versioned edits and selection routes. See the route index and Matchday schema. |
 | Activity and care | `GET /activity`, invite response and read markers; `/care/*` for settings, support cases and eligible operator reports. |
-| Operations | Transaction status/sync, payout reads, host queue and ops tooling after rollout. |
+| Operations | Transaction status and sync, payout reads, the host queue and operator tooling. Live on hosted Solana devnet. |
 
 The [route index](/technical/route-index) links each documented surface to its source. [Read-only OpenAPI](/technical/explore-api) covers a small set of published unauthenticated reads. For body and response schemas see [consumer-contracts](https://github.com/SledgeUp/sledge-backend/tree/main/packages/consumer-contracts/src).
