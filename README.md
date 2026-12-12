@@ -2,6 +2,8 @@
 
 The official user guides and technical reference for [Sledge](https://sledgeup.vercel.app/app), published with Mintlify.
 
+[User Guide](https://sledgeup.mintlify.site/guide/first-prediction) · [Technical Docs](https://sledgeup.mintlify.site/technical/architecture)
+
 - `guide/` covers the hosted app by user task.
 - `technical/` covers API, architecture, program rules, validation, and operations.
 - `assets/public-api.json` describes selected public reads. The [backend contract package](https://github.com/SledgeUp/sledge-backend/tree/main/packages/consumer-contracts/src) owns product request and response types.
