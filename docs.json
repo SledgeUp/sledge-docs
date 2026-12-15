@@ -3,7 +3,11 @@
   "theme": "mint",
   "name": "Sledge Docs",
   "description": "User guides and technical reference for Sledge, the social prediction app.",
-  "colors": { "primary": "#176B55", "light": "#60CBA6", "dark": "#176B55" },
+  "colors": { "primary": "#B92B05", "light": "#FFCEB5", "dark": "#B92B05" },
+  "logo": { "light": "/assets/rally/logo-light.svg", "dark": "/assets/rally/logo-dark.svg" },
+  "background": { "color": { "light": "#FFFCF3", "dark": "#101624" } },
+  "appearance": { "default": "system" },
+  "fonts": { "family": "DM Sans" },
   "favicon": "/assets/logo.svg",
   "navigation": {
     "tabs": [
@@ -28,7 +32,7 @@
   },
   "navbar": {
     "links": [{ "label": "GitHub", "href": "https://github.com/SledgeUp" }],
-    "primary": { "type": "button", "label": "Open Sledge", "href": "https://sledgeup.vercel.app/app" }
+    "primary": { "type": "button", "label": "Open Sledge", "href": "https://sledge.live/app" }
   },
   "footer": { "socials": { "github": "https://github.com/SledgeUp" } }
 }

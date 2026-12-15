@@ -1,6 +1,6 @@
 # Sledge documentation
 
-The official user guides and technical reference for [Sledge](https://sledgeup.vercel.app/app), published with Mintlify.
+The official user guides and technical reference for [Sledge](https://sledge.live/app), published with Mintlify.
 
 [User Guide](https://sledgeup.mintlify.site/guide/first-prediction) · [Technical Docs](https://sledgeup.mintlify.site/technical/architecture)
 

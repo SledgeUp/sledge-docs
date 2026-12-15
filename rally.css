@@ -1,0 +1,12 @@
+@font-face {
+  font-family: "Rally Anton";
+  src: url("/assets/rally/type/anton-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+#page-title {
+  font-family: "Rally Anton", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: .005em;
+}
