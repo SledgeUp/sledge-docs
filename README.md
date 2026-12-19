@@ -2,7 +2,7 @@
 
 The official user guides and technical reference for [Sledge](https://sledge.live/app), published with Mintlify.
 
-[User Guide](https://sledgeup.mintlify.site/guide/first-prediction) · [Technical Docs](https://sledgeup.mintlify.site/technical/architecture)
+[App tour](https://sledgeup.mintlify.site/guide/app-tour) · [User Guide](https://sledgeup.mintlify.site/guide/first-prediction) · [Technical Docs](https://sledgeup.mintlify.site/technical/architecture)
 
 - `guide/` covers the hosted app by user task.
 - `technical/` covers API, architecture, program rules, validation, and operations.
@@ -18,4 +18,4 @@ npx mint validate
 npx mint broken-links
 ```
 
-After the project is claimed in Mintlify, connect this repository and the `main` branch through the Mintlify Git settings. Keep operational credentials and internal runbooks in their authorized environments.
+Mintlify publishes from this repository’s `main` branch. Keep operational credentials and internal runbooks in their authorized environments.

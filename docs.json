@@ -5,7 +5,7 @@
   "description": "User guides and technical reference for Sledge, the social prediction app.",
   "colors": { "primary": "#B92B05", "light": "#FFCEB5", "dark": "#B92B05" },
   "logo": { "light": "/assets/rally/logo-light.svg", "dark": "/assets/rally/logo-dark.svg" },
-  "background": { "color": { "light": "#FFFCF3", "dark": "#101624" } },
+  "background": { "color": { "light": "#FCFCFC", "dark": "#0A0A0A" } },
   "appearance": { "default": "system" },
   "fonts": { "family": "DM Sans" },
   "favicon": "/assets/logo.svg",
@@ -14,7 +14,7 @@
       {
         "tab": "User Guide",
         "groups": [
-          { "group": "Start here", "pages": ["index", "guide/first-prediction", "guide/accounts", "guide/wallets"] },
+          { "group": "Start here", "pages": ["index", "guide/app-tour", "guide/first-prediction", "guide/accounts", "guide/wallets"] },
           { "group": "Play with friends", "pages": ["guide/groups", "guide/pools", "guide/parlays", "guide/shared-slips", "guide/matchdays", "guide/rematches-and-seasons"] },
           { "group": "Follow up", "pages": ["guide/results", "guide/receipts", "guide/activity-and-sharing", "guide/live-and-optional", "guide/availability", "guide/glossary"] }
         ]

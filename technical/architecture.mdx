@@ -28,6 +28,10 @@ flowchart LR
 | Solana program | Owns market vaults, enforces cutoffs and funding, records outcomes, scores tickets, and determines settlement. |
 | Keeper | Reads time and state, checks official sources, proposes where configured, and sends eligible finalization and payout instructions. |
 
+## Frontend surfaces
+
+The landing previews use local example data. The app’s Explore carousel uses public market data and the same presentation component. Pool and parlay details share layout styles while retaining their own ticket and stake logic. Group and account workspaces use the same navigation and responsive styles in both themes. The redesign leaves settlement, authorization and persistence with the existing API and Solana program.
+
 ## Where to read the code
 
 - [Frontend](https://github.com/SledgeUp/sledge-frontend) for Next.js routes, the app shell and wallet flow.
